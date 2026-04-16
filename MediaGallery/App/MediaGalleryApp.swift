@@ -10,10 +10,12 @@ import SwiftData
 
 @main
 struct MediaGalleryApp: App {
+    @StateObject private var sessionManager = AppSessionManager()
     var body: some Scene {
         WindowGroup {
             SessionView()
+                .environmentObject(sessionManager)
+                .modelContainer(for: MediaItem.self)
         }
-        .modelContainer(for: MediaItem.self)
     }
 }

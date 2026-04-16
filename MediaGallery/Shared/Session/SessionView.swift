@@ -7,12 +7,20 @@
 import SwiftUI
 
 struct SessionView: View {
+    @EnvironmentObject var sessionManager: AppSessionManager
     var body: some View {
-        NavigationStack{
-            GalleryView()
-                .navigationDestination(for: MediaItem.self) {item in
-                    DetailImageView(item: item)
-                }
+        switch sessionManager.sessionState {
+        case .splash:
+            SplashView()
+            
+            
+        case .home:
+            NavigationStack{
+                GalleryView()
+                    .navigationDestination(for: MediaItem.self) {item in
+                        DetailImageView(item: item)
+                    }
+            }
         }
     }
 }

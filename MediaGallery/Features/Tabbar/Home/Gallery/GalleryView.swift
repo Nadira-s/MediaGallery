@@ -26,7 +26,7 @@ struct GalleryView: View {
                 gridView
             }
         }
-        .navigationTitle("Галерея")
+        .navigationTitle("Gallery")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 addButton
@@ -66,11 +66,7 @@ private extension GalleryView {
     
     var emptyState: some View {
         ContentUnavailableView {
-            Label("The gallery is empty", systemImage: "photo.on.rectangle.angled")
-        } description: {
-            Text("Add your first photos using the plus button.")
-        } actions: {
-            addButton.buttonStyle(.borderedProminent)
+            Label("No images yet. Import or take photos to start.", systemImage: "photo.on.rectangle.angled")
         }
     }
     
@@ -79,12 +75,12 @@ private extension GalleryView {
             Button {
                 Task { await viewModel.handleSourceSelection(source: .camera) }
             } label: {
-                Label("Camera", systemImage: "camera")
+                Label("Take Photo", systemImage: "camera")
             }
             Button {
                 Task { await viewModel.handleSourceSelection(source: .photoLibrary) }
             } label: {
-                Label("Gallery", systemImage: "photo")
+                Label("Import Photo", systemImage: "photo")
             }
         } label: {
             Image(systemName: "plus.circle.fill")
