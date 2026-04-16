@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct MediaGalleryApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SessionView()
         }
+        .modelContainer(for: MediaItem.self)
     }
 }
